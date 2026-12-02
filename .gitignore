@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local data (raw pulls, DuckDB files, backfill downloads)
+data/*
+!data/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# dbt
+transformations/target/
+transformations/dbt_packages/
+transformations/logs/
+
+# MLflow local runs
+mlruns/
+mlartifacts/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

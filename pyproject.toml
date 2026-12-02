@@ -1,0 +1,37 @@
+[project]
+name = "raitha-mithra-ai"
+version = "0.0.1"
+description = "Mandi price intelligence + multilingual RAG assistant for Karnataka farmers, built on a free stack."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Install only what each phase needs:  pip install -e ".[dev,pipeline]"
+dev = ["pytest>=8", "ruff>=0.5", "sqlfluff>=3", "pre-commit>=3"]
+pipeline = ["duckdb>=1.0", "dbt-duckdb>=1.8", "pyarrow>=15", "pandas>=2.2", "soda-core-duckdb>=3"]
+ml = ["statsforecast>=1.7", "scikit-learn>=1.4", "mlflow>=2.12"]
+rag = ["pymupdf>=1.24", "docling>=2", "sentence-transformers>=3", "qdrant-client>=1.9"]
+agent = [
+    "langgraph>=0.2",
+    "langchain-google-genai>=1",
+    "langchain-ollama>=0.1",
+    "langfuse>=2,<3",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+]
+apps = ["python-telegram-bot>=21", "streamlit>=1.35"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

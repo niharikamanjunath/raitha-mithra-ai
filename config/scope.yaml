@@ -1,0 +1,23 @@
+# MVP scope. Everything downstream (ingestion filters, dbt seeds, the bot) reads this file.
+
+state: Karnataka
+
+# Names as they appear in the data.gov.in feed. Run the probe first and correct
+# spellings here to match the real values (e.g. "Arecanut(Betelnut/Supari)").
+commodities:
+  - Tomato
+  - Onion
+  - Potato
+  - Ragi (Finger Millet)
+  - Maize
+  - Paddy(Dhan)(Common)
+  - Arhar (Tur/Red Gram)(Whole)
+  - Groundnut
+  - Arecanut(Betelnut/Supari)
+  - Coconut
+
+# Filled in Phase 0 from the probe's market list (probe_api.py --all).
+# Leave empty to keep every Karnataka market.
+markets: []
+
+languages: [kn, hi, en]
